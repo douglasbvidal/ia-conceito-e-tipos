@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA: conceito e tipos · Desafio do Sítio Boa Safra</title>
+<meta name="description" content="Atividade de revisão, com correção automática, sobre o conceito e os tipos de inteligência artificial.">
+<style>
+:root{--verde:#1E6B34;--verde2:#32A041;--claro:#EEF6EF;--tinta:#1B1F1C;--cinza:#5F6B63;--erro:#B3261E;--erroclaro:#FCEDEC;--ok:#1E6B34;--okclaro:#E6F4E8;--borda:#C9DCCD}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:#F7FAF7;line-height:1.5;font-size:17px}
+header{background:var(--verde);color:#fff;padding:22px 18px 18px}
+header .wrap,main,footer .wrap{max-width:760px;margin:0 auto}
+header small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem}
+h1{margin:.2em 0 .1em;font-size:1.6rem;line-height:1.2}
+header p{margin:.3em 0 0;opacity:.95}
+main{padding:14px 16px 40px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:18px;margin:16px 0}
+h2{font-size:1.25rem;margin:0 0 .3em;color:var(--verde)}
+.fase{display:inline-block;background:var(--claro);color:var(--verde);font-weight:700;border-radius:99px;padding:2px 10px;font-size:.8rem;margin-bottom:6px}
+.item{border-top:1px solid #E3ECE5;padding:14px 0}
+.item:first-of-type{border-top:0}
+.enun{font-weight:600;margin-bottom:8px}
+.pergunta{font-size:.9rem;color:var(--cinza);margin:8px 0 4px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit}
+.op{border:1.5px solid var(--borda);background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px;text-align:left}
+.op:hover{border-color:var(--verde2)}
+.op[disabled]{cursor:default}
+.op.certa{background:var(--okclaro);border-color:var(--ok);font-weight:600}
+.op.errada{background:var(--erroclaro);border-color:var(--erro);text-decoration:line-through}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:.95rem;display:none}
+.fb.mostrar{display:block}
+.fb.bom{background:var(--okclaro)}
+.fb.ruim{background:var(--erroclaro)}
+.fb .fonte{display:block;color:var(--cinza);font-size:.82rem;margin-top:4px}
+.placar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--borda);padding:8px 16px;font-size:.95rem}
+.placar .wrap{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.barra{flex:1;height:8px;background:#E3ECE5;border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--verde2);transition:width .3s}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--borda);border-radius:10px;margin:8px 0;cursor:pointer;background:#fff}
+.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.check.certa{background:var(--okclaro);border-color:var(--ok)}
+.check.errada{background:var(--erroclaro);border-color:var(--erro)}
+.check .exp{display:none;font-size:.9rem;color:var(--tinta);margin-top:4px}
+.check.mostrar .exp{display:block}
+textarea{width:100%;min-height:90px;font:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--borda)}
+.btn{background:var(--verde);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.sec{background:#fff;color:var(--verde);border:1.5px solid var(--verde)}
+.modelo{display:none;background:var(--claro);border-radius:10px;padding:12px;margin-top:10px}
+.modelo.mostrar{display:block}
+#final{text-align:center}
+#final .selo{font-size:3rem;line-height:1}
+#final .nota{font-size:1.4rem;font-weight:800;color:var(--verde)}
+.dica{font-size:.9rem;color:var(--cinza)}
+.tabela{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
+.tabela td,.tabela th{border:1px solid var(--borda);padding:6px 8px;text-align:left;vertical-align:top}
+.tabela th{background:var(--claro);color:var(--verde)}
+footer{color:var(--cinza);font-size:.85rem;padding:18px 16px 30px;border-top:1px solid var(--borda);background:#fff}
+footer p{margin:.4em 0}
+a{color:var(--verde)}
+@media (max-width:480px){h1{font-size:1.35rem}body{font-size:16px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<small>Revisão da aula · Informática e ambiência virtual</small>
+<h1>IA: conceito e tipos<br>Desafio do Sítio Boa Safra</h1>
+<p>Três fases rápidas (cerca de 10 minutos). A página corrige na hora e explica cada resposta. Nada do que você marca é enviado ou guardado.</p>
+</div></header>
+
+<div class="placar"><div class="wrap"><span id="pontos">0 de 0</span><div class="barra"><i id="barra"></i></div><span id="feitas">0/27</span></div></div>
+
+<main>
+<section class="card">
+<h2>Lembrete em 30 segundos</h2>
+<p><b>Inteligência artificial</b> é o campo da Ciência da Computação que cria sistemas capazes de realizar tarefas que normalmente exigiriam inteligência humana (Carraro, 2023, seção 1.1).</p>
+<table class="tabela">
+<tr><th>Eixo</th><th>Tipos</th></tr>
+<tr><td>Capacidade</td><td><b>Estreita ou fraca</b> (uma tarefa específica: é a IA que existe hoje) · <b>geral ou forte</b> e <b>superinteligência</b> (hipotéticas)</td></tr>
+<tr><td>Funcionalidade (Hintze, 2016)</td><td>Máquinas <b>reativas</b> e de <b>memória limitada</b> (existem) · <b>teoria da mente</b> e <b>autoconsciente</b> (hipotéticas)</td></tr>
+<tr><td>Técnica</td><td><b>Regras</b> escritas por pessoas · <b>aprendizado de máquina</b> (supervisionado, não supervisionado, por reforço) · <b>aprendizado profundo</b> (redes neurais) · <b>IA generativa</b></td></tr>
+</table>
+<p class="dica">Os exemplos do sítio são casos fictícios, criados para a atividade.</p>
+</section>
+
+<section class="card" id="f1">
+<span class="fase">Fase 1 · 8 cartas</span>
+<h2>Existe hoje ou é promessa?</h2>
+<p class="dica">Para cada carta, toque em uma opção.</p>
+<div id="lista1"></div>
+</section>
+
+<section class="card" id="f2">
+<span class="fase">Fase 2 · 6 sistemas</span>
+<h2>Classifique a máquina</h2>
+<p class="dica">Os sistemas abaixo são diferentes dos da missão em sala. Para cada um, escolha a capacidade e a técnica.</p>
+<div id="lista2"></div>
+</section>
+
+<section class="card" id="f3">
+<span class="fase">Fase 3 · O vendedor do robô</span>
+<h2>O que a IA de hoje não entrega?</h2>
+<p>Um vendedor oferece ao Sítio Boa Safra o <b>AgroRobô Total</b> (produto fictício). Marque <b>somente as promessas que a IA atual não cumpre</b> e toque em “Conferir”.</p>
+<div id="lista3"></div>
+<button class="btn" id="conferir3" type="button">Conferir</button>
+<div class="pergunta" style="margin-top:16px">Agora com suas palavras: o que você diria ao dono do sítio antes de ele comprar? (não é enviado; serve para você comparar com a resposta-modelo)</div>
+<textarea id="texto3" aria-label="Sua resposta"></textarea>
+<p><button class="btn sec" id="modelo3btn" type="button">Ver resposta-modelo</button></p>
+<div class="modelo" id="modelo3"><b>Resposta-modelo:</b> o robô pode ajudar em tarefas específicas, como reconhecer plantas daninhas em fotos, estimar a produtividade com base em safras anteriores e rascunhar relatórios, porque cada uma é IA estreita, treinada para aquilo. Mas nenhuma IA atual faz “qualquer serviço” sem treino, entende sentimentos como uma pessoa, tem consciência ou nunca erra: IA geral, teoria da mente e autoconsciência são hipotéticas, e todo sistema que aprende com dados erra quando os dados são ruins ou a situação é nova. Antes de comprar, pergunte para quais tarefas ele foi treinado e como os resultados são conferidos.</div>
+</section>
+
+<section class="card" id="final">
+<div class="selo" id="selo">🌱</div>
+<p class="nota" id="nota">Complete as fases</p>
+<p id="msg">Responda às três fases para ver o seu selo.</p>
+<p><button class="btn sec" id="recomecar" type="button">Recomeçar</button></p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p><b>Autoria:</b> prof. Douglas Bitencourt Vidal. Atividade de revisão preparada para uma aula sobre “Inteligência Artificial: conceito e tipos” (prova de desempenho didático, Edital 04/2026). Página pessoal; não é página oficial de instituição.</p>
+<p><b>Fontes:</b> CARRARO, F. <i>Inteligência artificial e ChatGPT</i>. São Paulo: Casa do Código, 2023 (seções 1.1 e 1.3; cap. 2). HINTZE, A. Understanding the four types of AI… <i>The Conversation</i>, 13 nov. 2016. IBM Think: <i>Understanding the different types of artificial intelligence</i>; <i>What is machine learning?</i> (2025); <i>What is generative AI?</i> (2024). RUSSELL, S.; NORVIG, P. <i>Artificial intelligence: a modern approach</i>, 4. ed., cap. 1.</p>
+<p>Sem cadastro, sem cookies e sem coleta de dados. As respostas ficam só no seu aparelho enquanto a página está aberta.</p>
+</div></footer>
+
+<script>
+"use strict";
+var C = "Carraro (2023), seção 1.3";
+var F1 = [
+  {t:"Um aplicativo que reconhece a doença de uma folha de café pela foto.", r:"Existe hoje", e:"É IA estreita: foi treinada para uma tarefa específica, reconhecer doenças em imagens.", f:C},
+  {t:"Uma máquina que aprende e faz qualquer tarefa intelectual de uma pessoa, em qualquer área, sem treino específico.", r:"Hipotética", e:"Isso é IA geral (ou forte). Ainda não existe.", f:C},
+  {t:"Um assistente que escreve um texto quando recebe um pedido.", r:"Existe hoje", e:"É IA generativa e continua sendo IA estreita: só produz conteúdo a partir dos padrões que aprendeu.", f:"IBM, What is generative AI? (2024); " + C},
+  {t:"Uma IA que supera os melhores humanos em tudo: ciência, criatividade e decisões.", r:"Hipotética", e:"Isso é superinteligência artificial. Também é hipotética.", f:C},
+  {t:"Um trator autônomo que usa os dados recentes dos sensores para desviar de obstáculos.", r:"Existe hoje", e:"Pela funcionalidade, é memória limitada: usa dados do passado recente para decidir. Esse tipo já existe (o exemplo clássico são os carros autônomos).", f:"Hintze (2016); " + C},
+  {t:"Um robô que entende o que você sente e o que você pretende, como outra pessoa entenderia.", r:"Hipotética", e:"Isso seria a teoria da mente: entender emoções, crenças e intenções. Ainda não existe.", f:"Hintze (2016); " + C},
+  {t:"Um sistema que tem consciência de si mesmo e vontade própria.", r:"Hipotética", e:"É a IA autoconsciente, o último tipo de Hintze. Hipotética.", f:"Hintze (2016); " + C},
+  {t:"Um programa de xadrez que analisa só a posição atual do tabuleiro, sem memória das partidas anteriores.", r:"Existe hoje", e:"Pela funcionalidade, é máquina reativa, como o Deep Blue, que venceu Kasparov em 1997. Existe.", f:"Hintze (2016); " + C}
+];
+var CAP = ["Estreita","Geral","Superinteligência"];
+var TEC = ["Regras escritas","Supervisionado","Não supervisionado","Por reforço","Profundo","Generativa"];
+var F2 = [
+  {t:"Um sistema especialista com dezenas de regras escritas por um agrônomo: “se as folhas velhas amarelam a partir da ponta, suspeitar de falta de nitrogênio”.", c:"Estreita", k:"Regras escritas", e:"Uma pessoa escreveu as regras; o sistema não aprendeu com dados. É a IA clássica de sistemas especialistas, sempre estreita.", f:"Russell e Norvig, cap. 1; Carraro (2023), cap. 2"},
+  {t:"Um programa que recebeu os registros de 10 safras, cada um com a produtividade final conhecida, e passou a estimar a produtividade de um talhão novo.", c:"Estreita", k:"Supervisionado", e:"Aprendeu com exemplos que já tinham a resposta (a produtividade). Isso é aprendizado supervisionado.", f:"IBM, What is machine learning? (2025); Carraro (2023), cap. 2"},
+  {t:"Um programa que recebe os dados de 500 propriedades, sem nenhuma resposta indicada, e as separa em grupos parecidos.", c:"Estreita", k:"Não supervisionado", e:"Não havia resposta certa nos dados: o programa encontrou os grupos sozinho. Isso é aprendizado não supervisionado.", f:"IBM, What is machine learning? (2025); Carraro (2023), cap. 2"},
+  {t:"Um drone que, em simulação, aprende a desviar de árvores por tentativa e erro: ganha pontos quando acerta e perde quando bate.", c:"Estreita", k:"Por reforço", e:"Aprender por recompensa e punição é aprendizado por reforço.", f:"IBM, What is machine learning? (2025); Carraro (2023), cap. 2"},
+  {t:"Um aplicativo que identifica a lagarta-do-cartucho em fotos usando uma rede neural de muitas camadas, treinada com milhares de imagens.", c:"Estreita", k:"Profundo", e:"Rede neural com muitas camadas é aprendizado profundo, um tipo de aprendizado de máquina muito usado com imagens.", f:"IBM, What is machine learning? (2025); Carraro (2023), cap. 2"},
+  {t:"Um assistente que escreve um folheto sobre conservação do solo quando o técnico faz o pedido.", c:"Estreita", k:"Generativa", e:"Produzir conteúdo novo (texto, imagem) a partir de um pedido é IA generativa. Ela erra e precisa ser conferida.", f:"IBM, What is generative AI? (2024); Carraro (2023), cap. 2"}
+];
+var F3 = [
+  {t:"Identifica plantas daninhas em fotos da lavoura.", imp:false, e:"Possível hoje: IA estreita com aprendizado profundo, treinada com imagens."},
+  {t:"Estima a produtividade a partir dos dados das safras anteriores.", imp:false, e:"Possível hoje: aprendizado supervisionado. A estimativa tem margem de erro."},
+  {t:"Escreve o rascunho do relatório mensal do sítio.", imp:false, e:"Possível hoje: IA generativa. O rascunho precisa ser conferido por uma pessoa."},
+  {t:"Faz sozinho qualquer serviço do sítio, do plantio à contabilidade, sem ter sido treinado para isso.", imp:true, e:"Não cumpre: isso seria IA geral, que é hipotética."},
+  {t:"Entende o que você sente e decide o melhor por você, como um amigo.", imp:true, e:"Não cumpre: entender emoções e intenções seria a teoria da mente, hipotética."},
+  {t:"Tem consciência e vontade própria.", imp:true, e:"Não cumpre: IA autoconsciente é hipotética."},
+  {t:"Nunca erra.", imp:true, e:"Não cumpre: todo sistema que aprende com dados pode errar, sobretudo com dados ruins ou situações novas."}
+];
+var TOTAL = F1.length + F2.length * 2 + F3.length; // 8 + 12 + 7 = 27
+var acertos = 0, feitas = 0, f3feita = false;
+
+function el(tag, attrs, txt){ var e = document.createElement(tag); for (var k in (attrs||{})) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; }
+function atualiza(){
+  document.getElementById("pontos").textContent = acertos + " de " + feitas + " certas";
+  document.getElementById("feitas").textContent = feitas + "/" + TOTAL;
+  document.getElementById("barra").style.width = (100 * feitas / TOTAL) + "%";
+  if (feitas === TOTAL) fim();
+}
+function fb(caixa, ok, texto, fonte){
+  caixa.className = "fb mostrar " + (ok ? "bom" : "ruim");
+  caixa.textContent = (ok ? "Certo! " : "Não exatamente. ") + texto;
+  if (fonte){ var s = el("span", {"class":"fonte"}, "Fonte: " + fonte); caixa.appendChild(s); }
+}
+function grupo(pai, rotulo, opcoes, certa, aoResponder){
+  if (rotulo) pai.appendChild(el("div", {"class":"pergunta"}, rotulo));
+  var box = el("div", {"class":"ops", role:"group"});
+  opcoes.forEach(function(o){
+    var b = el("button", {"class":"op", type:"button"}, o);
+    b.addEventListener("click", function(){
+      var bs = box.querySelectorAll("button");
+      bs.forEach(function(x){ x.disabled = true; if (x.textContent === certa) x.classList.add("certa"); });
+      var ok = (o === certa);
+      if (!ok) b.classList.add("errada");
+      feitas++; if (ok) acertos++;
+      aoResponder(ok); atualiza();
+    });
+    box.appendChild(b);
+  });
+  pai.appendChild(box);
+}
+function monta(){
+  var l1 = document.getElementById("lista1"); l1.innerHTML = "";
+  F1.forEach(function(q, i){
+    var d = el("div", {"class":"item"}); d.appendChild(el("div", {"class":"enun"}, (i+1) + ". " + q.t));
+    var caixa = el("div", {"class":"fb"});
+    grupo(d, null, ["Existe hoje","Hipotética"], q.r, function(ok){ fb(caixa, ok, q.e, q.f); });
+    d.appendChild(caixa); l1.appendChild(d);
+  });
+  var l2 = document.getElementById("lista2"); l2.innerHTML = "";
+  F2.forEach(function(q, i){
+    var d = el("div", {"class":"item"}); d.appendChild(el("div", {"class":"enun"}, (i+1) + ". " + q.t));
+    var caixa = el("div", {"class":"fb"}); var res = [];
+    function junta(ok){ res.push(ok); if (res.length === 2){ var tudo = res[0] && res[1];
+      fb(caixa, tudo, (tudo ? "" : "Resposta: capacidade " + q.c.toLowerCase() + "; técnica: " + q.k.toLowerCase() + ". ") + q.e, q.f); } }
+    grupo(d, "Capacidade", CAP, q.c, junta);
+    grupo(d, "Técnica", TEC, q.k, junta);
+    d.appendChild(caixa); l2.appendChild(d);
+  });
+  var l3 = document.getElementById("lista3"); l3.innerHTML = "";
+  F3.forEach(function(q, i){
+    var lab = el("label", {"class":"check"});
+    var cb = el("input", {type:"checkbox", "data-i":String(i)});
+    var tx = el("div"); tx.appendChild(el("div", null, q.t)); tx.appendChild(el("div", {"class":"exp"}, q.e));
+    lab.appendChild(cb); lab.appendChild(tx); l3.appendChild(lab);
+  });
+  var bt = document.getElementById("conferir3"); bt.disabled = false;
+  bt.onclick = function(){
+    if (f3feita) return; f3feita = true; bt.disabled = true;
+    document.querySelectorAll("#lista3 .check").forEach(function(lab, i){
+      var cb = lab.querySelector("input"); cb.disabled = true;
+      var ok = (cb.checked === F3[i].imp);
+      lab.classList.add(ok ? "certa" : "errada", "mostrar");
+      feitas++; if (ok) acertos++;
+    });
+    atualiza();
+  };
+  document.getElementById("modelo3btn").onclick = function(){ document.getElementById("modelo3").classList.toggle("mostrar"); };
+}
+function fim(){
+  var p = Math.round(100 * acertos / TOTAL), s, m;
+  if (p >= 85){ s = "🥇"; m = "Selo ouro: você domina o conceito e os tipos de IA."; }
+  else if (p >= 65){ s = "🥈"; m = "Selo prata: quase lá. Releia as explicações das que errou."; }
+  else { s = "🥉"; m = "Selo bronze: vale rever o slide dos tipos e refazer a atividade."; }
+  document.getElementById("selo").textContent = s;
+  document.getElementById("nota").textContent = acertos + " de " + TOTAL + " (" + p + "%)";
+  document.getElementById("msg").textContent = m;
+  document.getElementById("final").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("recomecar").onclick = function(){
+  acertos = 0; feitas = 0; f3feita = false;
+  document.getElementById("texto3").value = "";
+  document.getElementById("modelo3").classList.remove("mostrar");
+  document.getElementById("selo").textContent = "🌱";
+  document.getElementById("nota").textContent = "Complete as fases";
+  document.getElementById("msg").textContent = "Responda às três fases para ver o seu selo.";
+  monta(); atualiza(); window.scrollTo({top:0, behavior:"smooth"});
+};
+monta(); atualiza();
+</script>
+</body>
+</html>
