@@ -3,125 +3,326 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IA: conceito e tipos · Desafio do Sítio Boa Safra</title>
-<meta name="description" content="Atividade de revisão, com correção automática, sobre o conceito e os tipos de inteligência artificial.">
+<title>Inteligência Artificial: conceito e tipos · Atividade de revisão</title>
+<meta name="description" content="Atividade de revisão com correção imediata: conceito de inteligência artificial e seus tipos por capacidade, funcionalidade e técnica.">
+<meta name="author" content="Douglas Bitencourt Vidal">
+<meta name="theme-color" content="#0E3B1E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E3B1E'/%3E%3Ctext x='16' y='21.5' font-family='Segoe UI,Arial' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
 <style>
-:root{--verde:#1E6B34;--verde2:#32A041;--claro:#EEF6EF;--tinta:#1B1F1C;--cinza:#5F6B63;--erro:#B3261E;--erroclaro:#FCEDEC;--ok:#1E6B34;--okclaro:#E6F4E8;--borda:#C9DCCD}
+:root{
+  --g900:#0B2F18;--g800:#0E3B1E;--g700:#155128;--g600:#1E6B34;--g500:#32A041;--g100:#E7F3E9;--g50:#F3F8F4;
+  --red:#C8191E;--ink:#18201B;--ink2:#3E4A42;--mute:#66736A;--line:#D7E2DA;--bg:#F6F8F6;--white:#fff;
+  --ok:#1E6B34;--okbg:#E6F3E8;--bad:#A4161A;--badbg:#FBEDEC;
+  --r:12px;--sh:0 1px 2px rgba(16,40,24,.06),0 4px 16px rgba(16,40,24,.06);
+  --f:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:#F7FAF7;line-height:1.5;font-size:17px}
-header{background:var(--verde);color:#fff;padding:22px 18px 18px}
-header .wrap,main,footer .wrap{max-width:760px;margin:0 auto}
-header small{opacity:.85;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem}
-h1{margin:.2em 0 .1em;font-size:1.6rem;line-height:1.2}
-header p{margin:.3em 0 0;opacity:.95}
-main{padding:14px 16px 40px}
-.card{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:18px;margin:16px 0}
-h2{font-size:1.25rem;margin:0 0 .3em;color:var(--verde)}
-.fase{display:inline-block;background:var(--claro);color:var(--verde);font-weight:700;border-radius:99px;padding:2px 10px;font-size:.8rem;margin-bottom:6px}
-.item{border-top:1px solid #E3ECE5;padding:14px 0}
-.item:first-of-type{border-top:0}
-.enun{font-weight:600;margin-bottom:8px}
-.pergunta{font-size:.9rem;color:var(--cinza);margin:8px 0 4px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+a{color:var(--g600)}
+:focus-visible{outline:3px solid var(--g500);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* barra superior */
+.topo{background:var(--white);border-bottom:1px solid var(--line);font-size:.82rem;color:var(--mute)}
+.topo .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}
+.selo-dv{width:28px;height:28px;border-radius:7px;background:var(--g800);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800;letter-spacing:.02em}
+.topo .tag{letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+
+/* capa */
+.capa{background:var(--g800);color:#fff;position:relative;overflow:hidden}
+.capa::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent 30%,#000 75%)}
+.capa .wrap{position:relative;padding-top:44px;padding-bottom:40px;display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center}
+.sobre{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#9FD9AA;font-weight:700}
+.capa h1{font-size:2.35rem;line-height:1.12;margin:.35em 0 .25em;font-weight:800;letter-spacing:-.01em}
+.capa .sub{font-size:1.1rem;color:#D6EBDA;margin:0 0 20px;max-width:34em}
+.fichas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.ficha{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:5px 12px;font-size:.86rem}
+.ficha svg{width:15px;height:15px;flex:none}
+.bt{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:48px}
+.bt-claro{background:#fff;color:var(--g800)}
+.bt-claro:hover{background:var(--g100)}
+.bt-verde{background:var(--g600);color:#fff}
+.bt-verde:hover{background:var(--g700)}
+.bt-linha{background:#fff;color:var(--g700);border:1.5px solid var(--g600)}
+.bt[disabled]{opacity:.45;cursor:not-allowed}
+.ilus{justify-self:end;width:100%;max-width:300px}
+
+/* blocos */
+main{padding:28px 0 60px}
+.bloco{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:26px;margin-bottom:22px}
+.olho{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g600);font-weight:800;margin:0 0 6px}
+h2{font-size:1.45rem;line-height:1.25;margin:0 0 12px;color:var(--g900)}
+h3{font-size:1.05rem;margin:0 0 6px;color:var(--g900)}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.objs{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.objs li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.num{width:30px;height:30px;border-radius:8px;background:var(--g100);color:var(--g700);font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.objs b{color:var(--g700);letter-spacing:.04em}
+.objs small{display:block;color:var(--mute);font-size:.84rem}
+.passos{margin:0;padding-left:20px;color:var(--ink2)}
+.passos li{margin:4px 0}
+.eixos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.eixo{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--g50)}
+.eixo h3{display:flex;align-items:center;gap:8px}
+.eixo ul{margin:6px 0 0;padding-left:18px;font-size:.94rem}
+.eixo .fonte{font-size:.78rem;color:var(--mute);margin-top:8px}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:4px;vertical-align:1px}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.hip{background:#FFF1D6;color:#7A4B00}
+.def{border-left:4px solid var(--g500);background:var(--g50);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 18px}
+.def cite{display:block;font-style:normal;color:var(--mute);font-size:.82rem;margin-top:4px}
+
+/* etapas */
+.etapas{position:sticky;top:0;z-index:10;background:rgba(246,248,246,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 0 22px}
+.etapas .wrap{display:flex;gap:6px;align-items:center;padding-top:10px;padding-bottom:10px;overflow-x:auto}
+.etapa{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px 6px 6px;font:inherit;font-size:.88rem;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.etapa .n{width:24px;height:24px;border-radius:50%;background:var(--g100);color:var(--g700);display:grid;place-items:center;font-weight:800;font-size:.78rem}
+.etapa[aria-current="step"]{border-color:var(--g600);color:var(--g800);font-weight:700}
+.etapa[aria-current="step"] .n{background:var(--g600);color:#fff}
+.etapa.feita .n{background:var(--g500);color:#fff}
+.linha{flex:0 0 14px;height:2px;background:var(--line)}
+.progresso{margin-left:auto;font-size:.85rem;color:var(--mute);white-space:nowrap;padding-left:8px}
+
+/* questões */
+.painel[hidden]{display:none}
+.painel,.q,#atividade{scroll-margin-top:64px}
+.cab-fase{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.cab-fase svg{width:64px;height:64px;flex:none}
+.instr{color:var(--ink2);margin:0 0 6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px;background:#fff}
+.q .qn{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.q .enun{font-weight:600;margin:4px 0 12px;font-size:1.02rem}
+.rot{font-size:.8rem;font-weight:700;color:var(--ink2);margin:10px 0 6px;letter-spacing:.04em;text-transform:uppercase}
 .ops{display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit}
-.op{border:1.5px solid var(--borda);background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px;text-align:left}
-.op:hover{border-color:var(--verde2)}
-.op[disabled]{cursor:default}
-.op.certa{background:var(--okclaro);border-color:var(--ok);font-weight:600}
-.op.errada{background:var(--erroclaro);border-color:var(--erro);text-decoration:line-through}
-.fb{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:.95rem;display:none}
-.fb.mostrar{display:block}
-.fb.bom{background:var(--okclaro)}
-.fb.ruim{background:var(--erroclaro)}
-.fb .fonte{display:block;color:var(--cinza);font-size:.82rem;margin-top:4px}
-.placar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--borda);padding:8px 16px;font-size:.95rem}
-.placar .wrap{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.barra{flex:1;height:8px;background:#E3ECE5;border-radius:99px;overflow:hidden}
-.barra i{display:block;height:100%;width:0;background:var(--verde2);transition:width .3s}
-.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--borda);border-radius:10px;margin:8px 0;cursor:pointer;background:#fff}
-.check input{width:22px;height:22px;margin-top:2px;flex:none}
-.check.certa{background:var(--okclaro);border-color:var(--ok)}
-.check.errada{background:var(--erroclaro);border-color:var(--erro)}
-.check .exp{display:none;font-size:.9rem;color:var(--tinta);margin-top:4px}
-.check.mostrar .exp{display:block}
-textarea{width:100%;min-height:90px;font:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--borda)}
-.btn{background:var(--verde);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:46px}
-.btn.sec{background:#fff;color:var(--verde);border:1.5px solid var(--verde)}
-.modelo{display:none;background:var(--claro);border-radius:10px;padding:12px;margin-top:10px}
-.modelo.mostrar{display:block}
-#final{text-align:center}
-#final .selo{font-size:3rem;line-height:1}
-#final .nota{font-size:1.4rem;font-weight:800;color:var(--verde)}
-.dica{font-size:.9rem;color:var(--cinza)}
-.tabela{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
-.tabela td,.tabela th{border:1px solid var(--borda);padding:6px 8px;text-align:left;vertical-align:top}
-.tabela th{background:var(--claro);color:var(--verde)}
-footer{color:var(--cinza);font-size:.85rem;padding:18px 16px 30px;border-top:1px solid var(--borda);background:#fff}
-footer p{margin:.4em 0}
-a{color:var(--verde)}
-@media (max-width:480px){h1{font-size:1.35rem}body{font-size:16px}.card{padding:14px}}
+.op{font:inherit;font-size:.95rem;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:46px;transition:border-color .15s,background .15s}
+.op:hover:not([disabled]){border-color:var(--g500);background:var(--g50)}
+.op[disabled]{cursor:default;color:var(--mute)}
+.op.certa{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.op.errada{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.fb{display:none;margin-top:12px;border-radius:10px;padding:12px 14px 12px 44px;position:relative;font-size:.95rem}
+.fb.on{display:block}
+.fb::before{position:absolute;left:14px;top:11px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
+.fb.bom{background:var(--okbg)} .fb.bom::before{content:"✓";background:var(--ok)}
+.fb.ruim{background:var(--badbg)} .fb.ruim::before{content:"!";background:var(--bad)}
+.fb strong{display:block;margin-bottom:2px}
+.fb .src{display:block;margin-top:6px;font-size:.8rem;color:var(--mute)}
+.prop{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+.prop-cab{background:var(--g900);color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center}
+.prop-cab b{font-size:1.05rem}
+.prop-cab small{display:block;color:#B9DDC0}
+.chk{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px 18px;border-top:1px solid var(--line);cursor:pointer;background:#fff}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--g600)}
+.chk.certa{background:var(--okbg)} .chk.errada{background:var(--badbg)}
+.chk .exp{display:none;font-size:.88rem;color:var(--ink2);margin-top:4px}
+.chk.mostra .exp{display:block}
+.chk .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.chk.certa .tag{color:var(--ok)} .chk.errada .tag{color:var(--bad)}
+textarea{width:100%;min-height:110px;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--line);resize:vertical}
+.modelo{display:none;margin-top:12px;background:var(--g50);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.modelo.on{display:block}
+.navfase{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* resultado */
+.res{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center}
+.anel{position:relative;width:200px;height:200px;margin:auto}
+.anel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anel .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.anel .val b{font-size:2.4rem;color:var(--g800);line-height:1}
+.anel .val small{display:block;color:var(--mute);font-size:.85rem}
+.medalha{display:inline-flex;align-items:center;gap:8px;background:var(--g100);color:var(--g800);font-weight:800;border-radius:99px;padding:6px 14px;margin-bottom:10px}
+.barras{display:grid;gap:12px;margin:14px 0}
+.barra-o .t{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:4px}
+.barra-o .b{height:10px;background:var(--g100);border-radius:99px;overflow:hidden}
+.barra-o .b i{display:block;height:100%;background:var(--g500);width:0;transition:width .6s}
+.refs{font-size:.88rem;color:var(--ink2);padding-left:0;list-style:none;margin:0}
+.refs li{margin:0 0 10px;text-align:left;word-break:break-word}
+
+/* rodapé */
+footer{background:var(--g900);color:#C9E3CE;font-size:.86rem}
+footer .wrap{padding-top:28px;padding-bottom:32px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+footer b{color:#fff}
+footer p{margin:.3em 0}
+
+@media (max-width:820px){
+  .capa .wrap,.grade2,.res,footer .wrap{grid-template-columns:1fr}
+  .ilus{display:none}
+  .eixos{grid-template-columns:1fr}
+  .capa h1{font-size:1.85rem}
+  .etapa .txt{display:none}
+  .etapa{padding:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.etapas,.navfase,.bt{display:none!important}.painel[hidden]{display:block!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<small>Revisão da aula · Informática e ambiência virtual</small>
-<h1>IA: conceito e tipos<br>Desafio do Sítio Boa Safra</h1>
-<p>Três fases rápidas (cerca de 10 minutos). A página corrige na hora e explica cada resposta. Nada do que você marca é enviado ou guardado.</p>
+
+<div class="topo"><div class="wrap">
+  <div class="marca"><span class="selo-dv" aria-hidden="true">DV</span>Prof. Douglas Bitencourt Vidal</div>
+  <span class="tag">Material didático · Revisão pós-aula</span>
+</div></div>
+
+<header class="capa"><div class="wrap">
+  <div>
+    <p class="sobre">Informática e ambiência virtual · Bacharelado em Agronomia</p>
+    <h1>Inteligência Artificial: conceito e tipos</h1>
+    <p class="sub">Atividade de revisão <b>Desafio do Sítio Boa Safra</b>: classifique sistemas de IA e descubra o que a tecnologia de hoje faz e o que ainda é promessa.</p>
+    <div class="fichas">
+      <span class="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Cerca de 10 min</span>
+      <span class="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>3 fases · 21 questões</span>
+      <span class="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Correção imediata</span>
+      <span class="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sem cadastro</span>
+    </div>
+    <a class="bt bt-claro" href="#atividade" id="comecar">Começar a atividade <span aria-hidden="true">→</span></a>
+  </div>
+  <svg class="ilus" viewBox="0 0 300 240" aria-hidden="true">
+    <rect x="18" y="30" width="264" height="180" rx="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.22)"/>
+    <path d="M40 180 C90 150 120 190 170 160 S250 150 262 140 L262 196 L40 196Z" fill="#32A041" opacity=".55"/>
+    <path d="M40 188 C100 170 140 200 190 180 S250 176 262 170 L262 196 L40 196Z" fill="#1E6B34"/>
+    <g stroke="#9FD9AA" stroke-width="2" fill="none" opacity=".9"><path d="M80 150v-30M70 132l10-8 10 8M110 156v-24M102 140l8-6 8 6"/></g>
+    <circle cx="212" cy="86" r="34" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <g fill="#fff"><circle cx="212" cy="86" r="5"/><circle cx="192" cy="72" r="3.5"/><circle cx="232" cy="72" r="3.5"/><circle cx="194" cy="104" r="3.5"/><circle cx="230" cy="104" r="3.5"/></g>
+    <g stroke="#fff" stroke-width="1.6" opacity=".8"><path d="M212 86L192 72M212 86L232 72M212 86L194 104M212 86L230 104"/></g>
+    <rect x="58" y="60" width="86" height="12" rx="6" fill="rgba(255,255,255,.35)"/>
+    <rect x="58" y="80" width="60" height="10" rx="5" fill="rgba(255,255,255,.2)"/>
+    <circle cx="250" cy="150" r="9" fill="#C8191E"/>
+  </svg>
 </div></header>
 
-<div class="placar"><div class="wrap"><span id="pontos">0 de 0</span><div class="barra"><i id="barra"></i></div><span id="feitas">0/27</span></div></div>
+<main><div class="wrap">
 
-<main>
-<section class="card">
-<h2>Lembrete em 30 segundos</h2>
-<p><b>Inteligência artificial</b> é o campo da Ciência da Computação que cria sistemas capazes de realizar tarefas que normalmente exigiriam inteligência humana (Carraro, 2023, seção 1.1).</p>
-<table class="tabela">
-<tr><th>Eixo</th><th>Tipos</th></tr>
-<tr><td>Capacidade</td><td><b>Estreita ou fraca</b> (uma tarefa específica: é a IA que existe hoje) · <b>geral ou forte</b> e <b>superinteligência</b> (hipotéticas)</td></tr>
-<tr><td>Funcionalidade (Hintze, 2016)</td><td>Máquinas <b>reativas</b> e de <b>memória limitada</b> (existem) · <b>teoria da mente</b> e <b>autoconsciente</b> (hipotéticas)</td></tr>
-<tr><td>Técnica</td><td><b>Regras</b> escritas por pessoas · <b>aprendizado de máquina</b> (supervisionado, não supervisionado, por reforço) · <b>aprendizado profundo</b> (redes neurais) · <b>IA generativa</b></td></tr>
-</table>
-<p class="dica">Os exemplos do sítio são casos fictícios, criados para a atividade.</p>
+<section class="bloco" aria-labelledby="t-antes">
+  <p class="olho">Antes de começar</p>
+  <h2 id="t-antes">O que você vai praticar</h2>
+  <div class="grade2">
+    <ol class="objs">
+      <li><span class="num">1</span><div><b>COMPREENDER</b> o que é IA e distinguir a estreita, a geral e a superinteligência.<small>Fase 1 · Existe hoje ou é promessa?</small></div></li>
+      <li><span class="num">2</span><div><b>APLICAR</b> as classificações por capacidade e por técnica a sistemas do campo.<small>Fase 2 · Classifique a máquina</small></div></li>
+      <li><span class="num">3</span><div><b>RESOLVER</b> uma proposta de “robô que faz tudo”, separando o que a IA atual faz do que não faz.<small>Fase 3 · O vendedor do robô</small></div></li>
+    </ol>
+    <div>
+      <h3>Como funciona</h3>
+      <ol class="passos">
+        <li>Responda a cada questão; a correção aparece na hora, com a explicação e a fonte.</li>
+        <li>Avance pelas três fases na ordem ou pelos botões da barra de etapas.</li>
+        <li>No fim, veja seu resultado por objetivo e revise o que errou.</li>
+      </ol>
+      <p class="instr" style="margin-top:12px;font-size:.9rem">Autoavaliação, sem nota. Nada do que você marca é enviado ou guardado: tudo fica no seu aparelho.</p>
+    </div>
+  </div>
 </section>
 
-<section class="card" id="f1">
-<span class="fase">Fase 1 · 8 cartas</span>
-<h2>Existe hoje ou é promessa?</h2>
-<p class="dica">Para cada carta, toque em uma opção.</p>
-<div id="lista1"></div>
+<section class="bloco" aria-labelledby="t-lembrete">
+  <p class="olho">Lembrete da aula</p>
+  <h2 id="t-lembrete">O conceito e os três jeitos de classificar</h2>
+  <blockquote class="def">Inteligência artificial é o campo da Ciência da Computação que cria sistemas e programas capazes de realizar tarefas que normalmente exigiriam inteligência humana.<cite>Carraro (2023), seção 1.1</cite></blockquote>
+  <div class="eixos">
+    <div class="eixo"><h3>Por capacidade</h3><ul><li>Estreita ou fraca <span class="pill ok">existe</span></li><li>Geral ou forte <span class="pill hip">hipotética</span></li><li>Superinteligência <span class="pill hip">hipotética</span></li></ul><p class="fonte">Carraro (2023), seção 1.3</p></div>
+    <div class="eixo"><h3>Por funcionalidade</h3><ul><li>Máquinas reativas <span class="pill ok">existe</span></li><li>Memória limitada <span class="pill ok">existe</span></li><li>Teoria da mente <span class="pill hip">hipotética</span></li><li>Autoconsciente <span class="pill hip">hipotética</span></li></ul><p class="fonte">Hintze (2016), citado por Carraro (2023)</p></div>
+    <div class="eixo"><h3>Por técnica</h3><ul><li>Regras escritas por pessoas</li><li>Aprendizado de máquina: supervisionado, não supervisionado, por reforço</li><li>Aprendizado profundo</li><li>IA generativa</li></ul><p class="fonte">Carraro (2023), cap. 2; IBM; Russell e Norvig</p></div>
+  </div>
+  <p class="instr" style="margin-top:14px;font-size:.88rem">O Sítio Boa Safra, os sistemas e o “AgroRobô Total” são casos fictícios, criados para esta atividade.</p>
 </section>
 
-<section class="card" id="f2">
-<span class="fase">Fase 2 · 6 sistemas</span>
-<h2>Classifique a máquina</h2>
-<p class="dica">Os sistemas abaixo são diferentes dos da missão em sala. Para cada um, escolha a capacidade e a técnica.</p>
-<div id="lista2"></div>
+</div>
+
+<nav class="etapas" id="atividade" aria-label="Etapas da atividade"><div class="wrap">
+  <button class="etapa" type="button" data-ir="1"><span class="n">1</span><span class="txt">Existe ou é promessa?</span></button><span class="linha"></span>
+  <button class="etapa" type="button" data-ir="2"><span class="n">2</span><span class="txt">Classifique a máquina</span></button><span class="linha"></span>
+  <button class="etapa" type="button" data-ir="3"><span class="n">3</span><span class="txt">O vendedor do robô</span></button><span class="linha"></span>
+  <button class="etapa" type="button" data-ir="4"><span class="n">✓</span><span class="txt">Resultado</span></button>
+  <span class="progresso" id="progresso" aria-live="polite">0 de 21 respondidas</span>
+</div></nav>
+
+<div class="wrap">
+
+<section class="bloco painel" id="p1" aria-labelledby="t1">
+  <div class="cab-fase">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#E7F3E9"/><rect x="14" y="16" width="20" height="28" rx="4" fill="#fff" stroke="#1E6B34" stroke-width="2.5"/><rect x="30" y="20" width="20" height="28" rx="4" fill="#32A041"/><path d="M36 34l4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none"/></svg>
+    <div><p class="olho">Fase 1 de 3 · Objetivo 1</p><h2 id="t1" style="margin:0">Existe hoje ou é promessa?</h2></div>
+  </div>
+  <p class="instr">Para cada sistema, indique se ele já existe ou se ainda é hipotético.</p>
+  <div id="lista1"></div>
+  <div class="navfase"><span></span><button class="bt bt-verde" type="button" data-ir="2">Próxima fase <span aria-hidden="true">→</span></button></div>
 </section>
 
-<section class="card" id="f3">
-<span class="fase">Fase 3 · O vendedor do robô</span>
-<h2>O que a IA de hoje não entrega?</h2>
-<p>Um vendedor oferece ao Sítio Boa Safra o <b>AgroRobô Total</b> (produto fictício). Marque <b>somente as promessas que a IA atual não cumpre</b> e toque em “Conferir”.</p>
-<div id="lista3"></div>
-<button class="btn" id="conferir3" type="button">Conferir</button>
-<div class="pergunta" style="margin-top:16px">Agora com suas palavras: o que você diria ao dono do sítio antes de ele comprar? (não é enviado; serve para você comparar com a resposta-modelo)</div>
-<textarea id="texto3" aria-label="Sua resposta"></textarea>
-<p><button class="btn sec" id="modelo3btn" type="button">Ver resposta-modelo</button></p>
-<div class="modelo" id="modelo3"><b>Resposta-modelo:</b> o robô pode ajudar em tarefas específicas, como reconhecer plantas daninhas em fotos, estimar a produtividade com base em safras anteriores e rascunhar relatórios, porque cada uma é IA estreita, treinada para aquilo. Mas nenhuma IA atual faz “qualquer serviço” sem treino, entende sentimentos como uma pessoa, tem consciência ou nunca erra: IA geral, teoria da mente e autoconsciência são hipotéticas, e todo sistema que aprende com dados erra quando os dados são ruins ou a situação é nova. Antes de comprar, pergunte para quais tarefas ele foi treinado e como os resultados são conferidos.</div>
+<section class="bloco painel" id="p2" aria-labelledby="t2" hidden>
+  <div class="cab-fase">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#E7F3E9"/><rect x="12" y="14" width="40" height="36" rx="6" fill="#fff" stroke="#1E6B34" stroke-width="2.5"/><path d="M12 26h40M28 14v36" stroke="#1E6B34" stroke-width="2.5"/><circle cx="40" cy="38" r="5" fill="#32A041"/></svg>
+    <div><p class="olho">Fase 2 de 3 · Objetivo 2</p><h2 id="t2" style="margin:0">Classifique a máquina</h2></div>
+  </div>
+  <p class="instr">Seis sistemas diferentes dos da missão em sala. Para cada um, escolha a capacidade e a técnica.</p>
+  <div id="lista2"></div>
+  <div class="navfase"><button class="bt bt-linha" type="button" data-ir="1"><span aria-hidden="true">←</span> Fase anterior</button><button class="bt bt-verde" type="button" data-ir="3">Próxima fase <span aria-hidden="true">→</span></button></div>
 </section>
 
-<section class="card" id="final">
-<div class="selo" id="selo">🌱</div>
-<p class="nota" id="nota">Complete as fases</p>
-<p id="msg">Responda às três fases para ver o seu selo.</p>
-<p><button class="btn sec" id="recomecar" type="button">Recomeçar</button></p>
+<section class="bloco painel" id="p3" aria-labelledby="t3" hidden>
+  <div class="cab-fase">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#E7F3E9"/><rect x="18" y="20" width="28" height="24" rx="6" fill="#fff" stroke="#1E6B34" stroke-width="2.5"/><circle cx="27" cy="31" r="3" fill="#1E6B34"/><circle cx="37" cy="31" r="3" fill="#1E6B34"/><path d="M32 20v-6M28 14h8M18 32h-5M46 32h5" stroke="#1E6B34" stroke-width="2.5"/><circle cx="46" cy="46" r="8" fill="#C8191E"/><path d="M46 42v5M46 50v.5" stroke="#fff" stroke-width="2.4"/></svg>
+    <div><p class="olho">Fase 3 de 3 · Objetivo 3</p><h2 id="t3" style="margin:0">O vendedor do robô</h2></div>
+  </div>
+  <p class="instr">Um vendedor oferece ao Sítio Boa Safra o produto abaixo. Marque <b>somente as promessas que a IA atual não cumpre</b> e toque em “Conferir”.</p>
+  <div class="prop">
+    <div class="prop-cab"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#9FD9AA" stroke-width="2"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01"/></svg><div><b>AgroRobô Total</b><small>Proposta comercial (produto fictício)</small></div></div>
+    <div id="lista3"></div>
+  </div>
+  <p style="margin-top:14px"><button class="bt bt-verde" id="conferir3" type="button">Conferir</button></p>
+  <h3 style="margin-top:22px">Com suas palavras</h3>
+  <p class="instr">O que você diria ao dono do sítio antes de ele comprar? Escreva e depois compare com a resposta-modelo. O texto não é enviado.</p>
+  <label class="sr" for="texto3">Sua resposta</label>
+  <textarea id="texto3"></textarea>
+  <p><button class="bt bt-linha" id="modelo3btn" type="button" aria-expanded="false" aria-controls="modelo3">Ver resposta-modelo</button></p>
+  <div class="modelo" id="modelo3"><b>Resposta-modelo.</b> O robô pode ajudar em tarefas específicas, como reconhecer plantas daninhas em fotos, estimar a produtividade com base em safras anteriores e rascunhar relatórios, porque cada uma é IA estreita, treinada para aquilo. Mas nenhuma IA atual faz “qualquer serviço” sem treino, entende sentimentos como uma pessoa, tem consciência ou nunca erra: IA geral, teoria da mente e autoconsciência são hipotéticas, e todo sistema que aprende com dados erra quando os dados são ruins ou a situação é nova. Antes de comprar, pergunte para quais tarefas ele foi treinado e como os resultados são conferidos.</div>
+  <div class="navfase"><button class="bt bt-linha" type="button" data-ir="2"><span aria-hidden="true">←</span> Fase anterior</button><button class="bt bt-verde" type="button" data-ir="4">Ver resultado <span aria-hidden="true">→</span></button></div>
 </section>
-</main>
+
+<section class="bloco painel" id="p4" aria-labelledby="t4" hidden>
+  <p class="olho">Resultado</p>
+  <h2 id="t4">Seu desempenho por objetivo</h2>
+  <div class="res">
+    <div class="anel" role="img" id="anel" aria-label="Percentual de acertos">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#E7F3E9" stroke-width="12"/><circle id="arco" cx="60" cy="60" r="52" fill="none" stroke="#32A041" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s"/></svg>
+      <div class="val"><div><b id="pct">0%</b><small id="abs">0 de 21</small></div></div>
+    </div>
+    <div>
+      <span class="medalha" id="medalha">Responda às três fases</span>
+      <p id="msg" style="margin:0 0 6px">Quando terminar, seu resultado aparece aqui.</p>
+      <div class="barras" id="barras"></div>
+      <p class="instr" style="font-size:.9rem">Releia as explicações das questões que errou. Para fixar, faça a tarefa da próxima aula no AVA.</p>
+      <button class="bt bt-linha" id="recomecar" type="button">Refazer a atividade</button>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" aria-labelledby="t-refs">
+  <p class="olho">Fontes</p>
+  <h2 id="t-refs">Referências</h2>
+  <ul class="refs">
+    <li>BERGMANN, D. What is machine learning? <b>IBM Think</b>, 18 ago. 2025. Disponível em: https://www.ibm.com/think/topics/machine-learning. Acesso em: 9 dez. 2026.</li>
+    <li>CARRARO, F. <b>Inteligência artificial e ChatGPT</b>: da revolução dos modelos de IA generativa à engenharia de prompt. São Paulo: Casa do Código, 2023.</li>
+    <li>HINTZE, A. Understanding the four types of AI, from reactive robots to self-aware beings. <b>The Conversation</b>, 13 nov. 2016. Disponível em: https://theconversation.com/understanding-the-four-types-of-ai-from-reactive-robots-to-self-aware-beings-67616. Acesso em: 9 dez. 2026.</li>
+    <li>IBM DATA AND AI TEAM. Understanding the different types of artificial intelligence. <b>IBM Think</b>, [20--]. Disponível em: https://www.ibm.com/think/topics/artificial-intelligence-types. Acesso em: 9 dez. 2026.</li>
+    <li>RUSSELL, S.; NORVIG, P. <b>Artificial intelligence</b>: a modern approach. 4. ed. [S. l.]: Pearson, [2021?]. Cap. 1. Disponível em: https://aima.cs.berkeley.edu/newchap01.pdf. Acesso em: 9 dez. 2026.</li>
+    <li>STRYKER, C.; SCAPICCHIO, M. What is generative AI? <b>IBM Think</b>, 22 mar. 2024. Disponível em: https://www.ibm.com/think/topics/generative-ai. Acesso em: 9 dez. 2026.</li>
+  </ul>
+</section>
+
+</div></main>
 
 <footer><div class="wrap">
-<p><b>Autoria:</b> prof. Douglas Bitencourt Vidal. Atividade de revisão preparada para uma aula sobre “Inteligência Artificial: conceito e tipos” (prova de desempenho didático, Edital 04/2026). Página pessoal; não é página oficial de instituição.</p>
-<p><b>Fontes:</b> CARRARO, F. <i>Inteligência artificial e ChatGPT</i>. São Paulo: Casa do Código, 2023 (seções 1.1 e 1.3; cap. 2). HINTZE, A. Understanding the four types of AI… <i>The Conversation</i>, 13 nov. 2016. IBM Think: <i>Understanding the different types of artificial intelligence</i>; <i>What is machine learning?</i> (2025); <i>What is generative AI?</i> (2024). RUSSELL, S.; NORVIG, P. <i>Artificial intelligence: a modern approach</i>, 4. ed., cap. 1.</p>
-<p>Sem cadastro, sem cookies e sem coleta de dados. As respostas ficam só no seu aparelho enquanto a página está aberta.</p>
+  <div>
+    <p><b>Inteligência Artificial: conceito e tipos · Atividade de revisão</b></p>
+    <p>Autoria: prof. Douglas Bitencourt Vidal. Material preparado para a aula de demonstração da prova de desempenho didático do Edital nº 04/2026 DG-MON (Ifes Campus Montanha), componente Informática e ambiência virtual.</p>
+    <p>Página pessoal do autor; não é página oficial de instituição.</p>
+  </div>
+  <div>
+    <p><b>Privacidade</b></p>
+    <p>Sem cadastro, sem cookies, sem rastreamento e sem envio de respostas. Funciona no celular e no computador.</p>
+    <p>Versão de 10/12/2026.</p>
+  </div>
 </div></footer>
 
 <script>
@@ -130,12 +331,12 @@ var C = "Carraro (2023), seção 1.3";
 var F1 = [
   {t:"Um aplicativo que reconhece a doença de uma folha de café pela foto.", r:"Existe hoje", e:"É IA estreita: foi treinada para uma tarefa específica, reconhecer doenças em imagens.", f:C},
   {t:"Uma máquina que aprende e faz qualquer tarefa intelectual de uma pessoa, em qualquer área, sem treino específico.", r:"Hipotética", e:"Isso é IA geral (ou forte). Ainda não existe.", f:C},
-  {t:"Um assistente que escreve um texto quando recebe um pedido.", r:"Existe hoje", e:"É IA generativa e continua sendo IA estreita: só produz conteúdo a partir dos padrões que aprendeu.", f:"IBM, What is generative AI? (2024); " + C},
+  {t:"Um assistente que escreve um texto quando recebe um pedido.", r:"Existe hoje", e:"É IA generativa e continua sendo IA estreita: produz conteúdo a partir dos padrões que aprendeu.", f:"IBM, What is generative AI? (2024); " + C},
   {t:"Uma IA que supera os melhores humanos em tudo: ciência, criatividade e decisões.", r:"Hipotética", e:"Isso é superinteligência artificial. Também é hipotética.", f:C},
   {t:"Um trator autônomo que usa os dados recentes dos sensores para desviar de obstáculos.", r:"Existe hoje", e:"Pela funcionalidade, é memória limitada: usa dados do passado recente para decidir. Esse tipo já existe (o exemplo clássico são os carros autônomos).", f:"Hintze (2016); " + C},
   {t:"Um robô que entende o que você sente e o que você pretende, como outra pessoa entenderia.", r:"Hipotética", e:"Isso seria a teoria da mente: entender emoções, crenças e intenções. Ainda não existe.", f:"Hintze (2016); " + C},
   {t:"Um sistema que tem consciência de si mesmo e vontade própria.", r:"Hipotética", e:"É a IA autoconsciente, o último tipo de Hintze. Hipotética.", f:"Hintze (2016); " + C},
-  {t:"Um programa de xadrez que analisa só a posição atual do tabuleiro, sem memória das partidas anteriores.", r:"Existe hoje", e:"Pela funcionalidade, é máquina reativa, como o Deep Blue, que venceu Kasparov em 1997. Existe.", f:"Hintze (2016); " + C}
+  {t:"Um programa de xadrez que analisa só a posição atual do tabuleiro, sem memória das partidas anteriores.", r:"Existe hoje", e:"Pela funcionalidade, é máquina reativa, como o Deep Blue, que venceu Kasparov em 1997.", f:"Hintze (2016); " + C}
 ];
 var CAP = ["Estreita","Geral","Superinteligência"];
 var TEC = ["Regras escritas","Supervisionado","Não supervisionado","Por reforço","Profundo","Generativa"];
@@ -156,33 +357,32 @@ var F3 = [
   {t:"Tem consciência e vontade própria.", imp:true, e:"Não cumpre: IA autoconsciente é hipotética."},
   {t:"Nunca erra.", imp:true, e:"Não cumpre: todo sistema que aprende com dados pode errar, sobretudo com dados ruins ou situações novas."}
 ];
-var TOTAL = F1.length + F2.length * 2 + F3.length; // 8 + 12 + 7 = 27
-var acertos = 0, feitas = 0, f3feita = false;
-
+var TOTAL = F1.length + F2.length + F3.length; // 8 + 6 + 7 = 21 questões
+var est;
+function zera(){ est = {f:[0,0,0], n:[0,0,0], f3:false}; }
 function el(tag, attrs, txt){ var e = document.createElement(tag); for (var k in (attrs||{})) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; }
+function respondidas(){ return est.n[0] + est.n[1] + est.n[2]; }
+function acertos(){ return est.f[0] + est.f[1] + est.f[2]; }
+function marca(fase, ok){ est.n[fase]++; if (ok) est.f[fase]++; atualiza(); }
 function atualiza(){
-  document.getElementById("pontos").textContent = acertos + " de " + feitas + " certas";
-  document.getElementById("feitas").textContent = feitas + "/" + TOTAL;
-  document.getElementById("barra").style.width = (100 * feitas / TOTAL) + "%";
-  if (feitas === TOTAL) fim();
+  document.getElementById("progresso").textContent = respondidas() + " de " + TOTAL + " respondidas";
+  var tot = [F1.length, F2.length, F3.length];
+  document.querySelectorAll(".etapa").forEach(function(b){ var i = +b.dataset.ir - 1; if (i < 3) b.classList.toggle("feita", est.n[i] === tot[i]); });
+  resultado();
 }
-function fb(caixa, ok, texto, fonte){
-  caixa.className = "fb mostrar " + (ok ? "bom" : "ruim");
-  caixa.textContent = (ok ? "Certo! " : "Não exatamente. ") + texto;
-  if (fonte){ var s = el("span", {"class":"fonte"}, "Fonte: " + fonte); caixa.appendChild(s); }
+function feedback(caixa, ok, titulo, texto, fonte){
+  caixa.className = "fb on " + (ok ? "bom" : "ruim");
+  caixa.innerHTML = ""; caixa.appendChild(el("strong", null, titulo)); caixa.appendChild(document.createTextNode(texto));
+  if (fonte) caixa.appendChild(el("span", {"class":"src"}, "Fonte: " + fonte));
 }
-function grupo(pai, rotulo, opcoes, certa, aoResponder){
-  if (rotulo) pai.appendChild(el("div", {"class":"pergunta"}, rotulo));
-  var box = el("div", {"class":"ops", role:"group"});
+function grupo(pai, rotulo, opcoes, certa, cb){
+  if (rotulo) pai.appendChild(el("div", {"class":"rot"}, rotulo));
+  var box = el("div", {"class":"ops", role:"group", "aria-label": rotulo || "Opções"});
   opcoes.forEach(function(o){
     var b = el("button", {"class":"op", type:"button"}, o);
     b.addEventListener("click", function(){
-      var bs = box.querySelectorAll("button");
-      bs.forEach(function(x){ x.disabled = true; if (x.textContent === certa) x.classList.add("certa"); });
-      var ok = (o === certa);
-      if (!ok) b.classList.add("errada");
-      feitas++; if (ok) acertos++;
-      aoResponder(ok); atualiza();
+      box.querySelectorAll("button").forEach(function(x){ x.disabled = true; if (x.textContent === certa) x.classList.add("certa"); });
+      var ok = (o === certa); if (!ok) b.classList.add("errada"); cb(ok);
     });
     box.appendChild(b);
   });
@@ -191,61 +391,69 @@ function grupo(pai, rotulo, opcoes, certa, aoResponder){
 function monta(){
   var l1 = document.getElementById("lista1"); l1.innerHTML = "";
   F1.forEach(function(q, i){
-    var d = el("div", {"class":"item"}); d.appendChild(el("div", {"class":"enun"}, (i+1) + ". " + q.t));
-    var caixa = el("div", {"class":"fb"});
-    grupo(d, null, ["Existe hoje","Hipotética"], q.r, function(ok){ fb(caixa, ok, q.e, q.f); });
-    d.appendChild(caixa); l1.appendChild(d);
+    var d = el("div", {"class":"q"}); d.appendChild(el("div", {"class":"qn"}, "Questão " + (i+1) + " de " + F1.length)); d.appendChild(el("p", {"class":"enun"}, q.t));
+    var cx = el("div", {"class":"fb", "aria-live":"polite"});
+    grupo(d, null, ["Existe hoje","Hipotética"], q.r, function(ok){ feedback(cx, ok, ok ? "Correto." : "Resposta: " + q.r.toLowerCase() + ".", " " + q.e, q.f); marca(0, ok); });
+    d.appendChild(cx); l1.appendChild(d);
   });
   var l2 = document.getElementById("lista2"); l2.innerHTML = "";
   F2.forEach(function(q, i){
-    var d = el("div", {"class":"item"}); d.appendChild(el("div", {"class":"enun"}, (i+1) + ". " + q.t));
-    var caixa = el("div", {"class":"fb"}); var res = [];
+    var d = el("div", {"class":"q"}); d.appendChild(el("div", {"class":"qn"}, "Sistema " + (i+1) + " de " + F2.length)); d.appendChild(el("p", {"class":"enun"}, q.t));
+    var cx = el("div", {"class":"fb", "aria-live":"polite"}); var res = [];
     function junta(ok){ res.push(ok); if (res.length === 2){ var tudo = res[0] && res[1];
-      fb(caixa, tudo, (tudo ? "" : "Resposta: capacidade " + q.c.toLowerCase() + "; técnica: " + q.k.toLowerCase() + ". ") + q.e, q.f); } }
-    grupo(d, "Capacidade", CAP, q.c, junta);
-    grupo(d, "Técnica", TEC, q.k, junta);
-    d.appendChild(caixa); l2.appendChild(d);
+      feedback(cx, tudo, tudo ? "Correto nos dois eixos." : "Resposta: capacidade " + q.c.toLowerCase() + "; técnica: " + q.k.toLowerCase() + ".", " " + q.e, q.f); marca(1, tudo); } }
+    grupo(d, "Capacidade", CAP, q.c, junta); grupo(d, "Técnica", TEC, q.k, junta);
+    d.appendChild(cx); l2.appendChild(d);
   });
   var l3 = document.getElementById("lista3"); l3.innerHTML = "";
   F3.forEach(function(q, i){
-    var lab = el("label", {"class":"check"});
-    var cb = el("input", {type:"checkbox", "data-i":String(i)});
-    var tx = el("div"); tx.appendChild(el("div", null, q.t)); tx.appendChild(el("div", {"class":"exp"}, q.e));
+    var lab = el("label", {"class":"chk"}); var cb = el("input", {type:"checkbox"});
+    var tx = el("div"); tx.appendChild(el("div", null, q.t)); var ex = el("div", {"class":"exp"}); ex.appendChild(el("span", {"class":"tag"})); ex.appendChild(document.createTextNode(q.e)); tx.appendChild(ex);
     lab.appendChild(cb); lab.appendChild(tx); l3.appendChild(lab);
   });
   var bt = document.getElementById("conferir3"); bt.disabled = false;
   bt.onclick = function(){
-    if (f3feita) return; f3feita = true; bt.disabled = true;
-    document.querySelectorAll("#lista3 .check").forEach(function(lab, i){
-      var cb = lab.querySelector("input"); cb.disabled = true;
-      var ok = (cb.checked === F3[i].imp);
-      lab.classList.add(ok ? "certa" : "errada", "mostrar");
-      feitas++; if (ok) acertos++;
+    if (est.f3) return; est.f3 = true; bt.disabled = true;
+    document.querySelectorAll("#lista3 .chk").forEach(function(lab, i){
+      var cb = lab.querySelector("input"); cb.disabled = true; var ok = (cb.checked === F3[i].imp);
+      lab.classList.add(ok ? "certa" : "errada", "mostra"); lab.querySelector(".tag").textContent = ok ? "Certo ·" : "Reveja ·";
+      est.n[2]++; if (ok) est.f[2]++;
     });
     atualiza();
   };
-  document.getElementById("modelo3btn").onclick = function(){ document.getElementById("modelo3").classList.toggle("mostrar"); };
 }
-function fim(){
-  var p = Math.round(100 * acertos / TOTAL), s, m;
-  if (p >= 85){ s = "🥇"; m = "Selo ouro: você domina o conceito e os tipos de IA."; }
-  else if (p >= 65){ s = "🥈"; m = "Selo prata: quase lá. Releia as explicações das que errou."; }
-  else { s = "🥉"; m = "Selo bronze: vale rever o slide dos tipos e refazer a atividade."; }
-  document.getElementById("selo").textContent = s;
-  document.getElementById("nota").textContent = acertos + " de " + TOTAL + " (" + p + "%)";
-  document.getElementById("msg").textContent = m;
-  document.getElementById("final").scrollIntoView({behavior:"smooth"});
+function vai(n){
+  for (var i = 1; i <= 4; i++) document.getElementById("p" + i).hidden = (i !== n);
+  document.querySelectorAll(".etapa").forEach(function(b){ if (+b.dataset.ir === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  document.getElementById("atividade").scrollIntoView({behavior:"smooth"});
 }
-document.getElementById("recomecar").onclick = function(){
-  acertos = 0; feitas = 0; f3feita = false;
-  document.getElementById("texto3").value = "";
-  document.getElementById("modelo3").classList.remove("mostrar");
-  document.getElementById("selo").textContent = "🌱";
-  document.getElementById("nota").textContent = "Complete as fases";
-  document.getElementById("msg").textContent = "Responda às três fases para ver o seu selo.";
-  monta(); atualiza(); window.scrollTo({top:0, behavior:"smooth"});
-};
-monta(); atualiza();
+function resultado(){
+  var a = acertos(), r = respondidas(), p = Math.round(100 * a / TOTAL);
+  document.getElementById("pct").textContent = p + "%";
+  document.getElementById("abs").textContent = a + " de " + TOTAL + " certas";
+  document.getElementById("arco").style.strokeDashoffset = (326.7 * (1 - a / TOTAL)).toFixed(1);
+  document.getElementById("anel").setAttribute("aria-label", p + "% de acertos");
+  var nomes = ["Objetivo 1 · Compreender", "Objetivo 2 · Aplicar", "Objetivo 3 · Resolver"], tot = [F1.length, F2.length, F3.length];
+  var bx = document.getElementById("barras"); bx.innerHTML = "";
+  nomes.forEach(function(nm, i){
+    var w = el("div", {"class":"barra-o"}), t = el("div", {"class":"t"});
+    t.appendChild(el("span", null, nm)); t.appendChild(el("b", null, est.f[i] + "/" + tot[i])); w.appendChild(t);
+    var b = el("div", {"class":"b"}), fill = el("i"); fill.style.width = (100 * est.f[i] / tot[i]) + "%"; b.appendChild(fill); w.appendChild(b); bx.appendChild(w);
+  });
+  var md = document.getElementById("medalha"), msg = document.getElementById("msg");
+  if (r < TOTAL){ md.textContent = "Faltam " + (TOTAL - r) + " questões"; msg.textContent = "Complete as três fases para ver sua classificação final."; return; }
+  if (p >= 85){ md.textContent = "Nível ouro"; msg.textContent = "Você domina o conceito e os tipos de IA."; }
+  else if (p >= 65){ md.textContent = "Nível prata"; msg.textContent = "Quase lá: revise as explicações das questões que errou."; }
+  else { md.textContent = "Nível bronze"; msg.textContent = "Vale rever o lembrete da aula e refazer a atividade."; }
+}
+document.querySelectorAll("[data-ir]").forEach(function(b){ b.addEventListener("click", function(){ vai(+b.dataset.ir); }); });
+document.getElementById("comecar").addEventListener("click", function(e){ e.preventDefault(); vai(1); });
+document.getElementById("modelo3btn").addEventListener("click", function(){ var m = document.getElementById("modelo3"); m.classList.toggle("on"); this.setAttribute("aria-expanded", m.classList.contains("on")); });
+document.getElementById("recomecar").addEventListener("click", function(){
+  zera(); document.getElementById("texto3").value = ""; document.getElementById("modelo3").classList.remove("on"); monta(); atualiza(); vai(1);
+});
+zera(); monta(); atualiza();
+document.querySelector('.etapa[data-ir="1"]').setAttribute("aria-current", "step");
 </script>
 </body>
 </html>
